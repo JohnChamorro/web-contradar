@@ -7,7 +7,7 @@
 import { CTA_PRIMARIO, whatsappLink } from "../consts";
 import WhatsAppIcon from "./WhatsAppIcon.astro";
 import { moneda } from "../lib/formato";
-import { DESCUENTO_ANUAL, ahorroAnual, plan, precioMes } from "../data/producto";
+import { DESCUENTO_ANUAL, ENTIDAD, ahorroAnual, plan, precioMes } from "../data/producto";
 import { TOPE_WOMPI } from "../lib/pagos";
 
 const a = plan("vigia");
@@ -114,12 +114,31 @@ const { verTodas = "#todas-las-funciones" } = Astro.props as { verTodas?: string
         ))}
       </ul>
       <a class="tp-cta" data-plan={t.p.nombre} href={t.href} {...(t.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>{t.cta}</a>
-      {t.p.total.anual > TOPE_WOMPI && (
-        <a class="tp-wa" href={whatsappLink(`Hola, quiero pagar el plan ${t.p.nombre} anual por transferencia`)} target="_blank" rel="noopener">
-          <WhatsAppIcon class="h-3.5 w-3.5 shrink-0" />
-          ¿Pago anual por transferencia? Escríbenos
-        </a>
-      )}
+      {/* Pagar sin pasar por la prueba (checkout directo, 30-nov-2026): sigue el
+          interruptor mensual/anual. Sobre el tope de Wompi, el anual va por
+          transferencia (regla por monto, la misma de la app). */}
+      <span class="pago-par tp-ya">
+        <span class="solo-mensual">
+          <a class="tp-wa" data-cta="paga_ahora" data-ubicacion={`precios_${t.p.nombre.toLowerCase()}_mensual`}
+             href={`${ENTIDAD.appUrl}/contratar?plan=${t.p.nombre.toLowerCase()}&periodo=mensual&o=web_precios`}>
+            ¿Ya te decidiste? Paga ahora
+          </a>
+        </span>
+        <span class="solo-anual">
+          {t.p.total.anual > TOPE_WOMPI ? (
+            <a class="tp-wa" data-cta="transferencia" data-ubicacion={`precios_${t.p.nombre.toLowerCase()}_anual`}
+               href={whatsappLink(`Hola, quiero pagar el plan ${t.p.nombre} anual por transferencia`)} target="_blank" rel="noopener">
+              <WhatsAppIcon class="h-3.5 w-3.5 shrink-0" />
+              ¿Pago anual por transferencia? Escríbenos
+            </a>
+          ) : (
+            <a class="tp-wa" data-cta="paga_ahora" data-ubicacion={`precios_${t.p.nombre.toLowerCase()}_anual`}
+               href={`${ENTIDAD.appUrl}/contratar?plan=${t.p.nombre.toLowerCase()}&periodo=anual&o=web_precios`}>
+              ¿Ya te decidiste? Paga ahora
+            </a>
+          )}
+        </span>
+      </span>
     </div>
   ))}
   <div class="tp-grupos">
