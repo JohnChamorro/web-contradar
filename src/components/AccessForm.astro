@@ -204,6 +204,7 @@ const INCLUYE = [
   import { captchaPerezoso, tokenCaptcha, reiniciarCaptcha } from "../lib/turnstile";
   import { medir } from "../lib/analitica";
   import { CTA_PRIMARIO } from "../consts";
+  import { POLITICA_DATOS_VERSION } from "../lib/version-politica";
   const form    = document.getElementById("access-form") as HTMLFormElement | null;
   const btn     = document.getElementById("f-submit") as HTMLButtonElement | null;
   const nit     = document.getElementById("f-nit") as HTMLInputElement | null;
@@ -415,6 +416,8 @@ const INCLUYE = [
             email: valorCorreo, nit: valorNit, whatsapp: payload.whatsapp || null,
             company_name: String(payload.company || "").trim() || null,
             consent: true, utm: "landing", website: payload.website || "",
+            // Qué política aceptó (prueba de la autorización, hotfix del 30-nov).
+            policy_version: POLITICA_DATOS_VERSION,
             // Primer contacto (cookie cr_atrib, Base.astro) + la página donde se
             // llenó el formulario. Va en el cuerpo porque un fetch a otro
             // origen no lleva cookies.

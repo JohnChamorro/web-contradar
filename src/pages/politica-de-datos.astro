@@ -1,12 +1,13 @@
 ---
 import LegalLayout from "../layouts/LegalLayout.astro";
+import { POLITICA_DATOS_FECHA, fechaLarga } from "../lib/version-politica";
 ---
 
 <LegalLayout
   title="Política de Tratamiento de Datos Personales — ContRadar"
   description="Política de Tratamiento de Datos Personales de ContRadar, conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013 de Colombia."
   h1="Política de Tratamiento de Datos Personales — ContRadar"
-  updated="Última actualización: 22 de octubre de 2026"
+  updated={`Última actualización: ${fechaLarga(POLITICA_DATOS_FECHA)}`}
 >
   <p>
     En cumplimiento de la Ley 1581 de 2012, el Decreto 1377 de 2013 y demás normas concordantes sobre
@@ -89,8 +90,8 @@ import LegalLayout from "../layouts/LegalLayout.astro";
       </thead>
       <tbody>
         <tr>
-          <td>Proveedor de infraestructura/servidor (Hetzner)</td>
-          <td>Unión Europea</td>
+          <td>Proveedor de infraestructura/servidor (Contabo)</td>
+          <td>Estados Unidos</td>
           <td>Todos los datos almacenados en nuestra base de datos</td>
           <td>Alojamiento de la plataforma y la base de datos</td>
         </tr>
