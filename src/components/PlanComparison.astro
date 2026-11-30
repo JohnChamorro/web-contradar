@@ -50,7 +50,9 @@ const rows = [
   { f: "Análisis de empresa, entidad o licitación al mes", v: [a.analisisMes, v.analisisMes, d.analisisMes].map(n) },
   { f: "Cuánto ofertan los que ganan y días de pago", v: ["—", T, T] },
   { f: "Precio de adjudicación por sector y territorio", v: ["—", T, T] },
-  { f: "Precio de adjudicación por entidad", v: ["—", "—", T] },
+  // Ventaja: una licitación con análisis gastado se ve a nivel Dominio, precio por
+  // entidad incluido (app: nivel_licitacion). Alerta no ve bandas de precio (30-nov-2026).
+  { f: "Precio de adjudicación por entidad", v: ["—", "En las licitaciones que analices", T] },
   { f: `Mercado histórico desde ${DESDE}`, v: ["—", T, T] },
   { f: "Quién compite en cada licitación", v: ["Solo cuántos", T, T] },
   { f: "Aviso cuando sale una adenda", v: [T, T, T] },
